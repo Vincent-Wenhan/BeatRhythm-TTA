@@ -97,7 +97,6 @@ class TrainerECG(TrainerBase):
 
         assert self.criterion is not None, "Criterion not set. Call trainer.setup() first."
 
-        # --------- FIX: enforce multiclass CE unless explicitly multi-label/binary ----------
         is_intended_multiclass = (self.num_classes > 1) and (not self.is_multi_label)
 
         if self.strict_multiclass and is_intended_multiclass:
@@ -118,7 +117,6 @@ class TrainerECG(TrainerBase):
             loss = self.criterion(logits, y)
 
         else:
-            # Keep your previous generic handling for other tasks
             use_bce = (
                 isinstance(self.criterion, nn.BCEWithLogitsLoss) or
                 self.loss_type == "bce" or

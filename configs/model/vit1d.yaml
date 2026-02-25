@@ -16,7 +16,7 @@ depth: 6
 num_heads: 8         
 mlp_ratio: 4.0       
 
-# --- Pooling Strategy (New) ---
+# --- Pooling Strategy ---
 # 'cls' (Class Token)  'mean' (Global Average Pooling)
 pool: "cls"          
 

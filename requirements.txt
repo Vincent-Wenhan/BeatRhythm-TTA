@@ -16,7 +16,7 @@ wfdb>=4.1
 scikit-learn>=1.2
 scikit-multilearn>=0.2.0
 
-# Visualization (optional but used in repo)
+# Visualization
 matplotlib>=3.6
 seaborn>=0.12
 

@@ -8,7 +8,7 @@ _target_: src.models.resnet1d.ResNet1d
 depth: resnet18      
 in_channels: 12      
 
-# --- Stem Configuration (New) ---
+# --- Stem Configuration ---
 # 7,15
 stem_kernel: 7       
 

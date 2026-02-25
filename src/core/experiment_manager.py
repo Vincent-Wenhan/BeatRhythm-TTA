@@ -181,7 +181,7 @@ class ExperimentManager:
             self.criterion = nn.CrossEntropyLoss(weight=weight_tensor)
 
         elif task_type in ("multilabel", "binary"):
-            # For binary we strongly recommend num_classes=1; but allow >1 if user does multi-label-like binary heads.
+            # For binary, recommend num_classes=1; but allow >1 if user does multi-label-like binary heads.
             pw_tensor = None
             if pos_weight is not None:
                 if isinstance(pos_weight, (int, float)):
@@ -262,7 +262,7 @@ class ExperimentManager:
         epochs = int(get_config(self.config, "training.epochs", 50))
         min_lr = float(get_config(self.config, "training.min_lr", 1e-6))
 
-        # IMPORTANT: set eta_min to avoid LR -> 0 (which can stall late epochs)
+        # set eta_min to avoid LR -> 0 (which can stall late epochs)
         self.scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
             self.optimizer, T_max=epochs, eta_min=min_lr
         )
@@ -288,7 +288,6 @@ class ExperimentManager:
         )
 
         # Register hooks
-        # Handle case where Hydra might not be used (e.g. debugging)
         try:
             run_dir = HydraConfig.get().runtime.output_dir
         except Exception:

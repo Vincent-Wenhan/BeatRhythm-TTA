@@ -148,9 +148,7 @@ class TrainerBase(ABC):
         self._hooks.extend(hooks)
         self.logger.info(f"Registered {len(hooks)} hooks")
 
-    # ---------------------------
     # Eval/Test schedule
-    # ---------------------------
     def _should_run_eval_test(self, epoch: int, epochs: int) -> bool:
         """
         Shared schedule for val/test:
