@@ -1,0 +1,4 @@
+# configs/method/source_only.yaml
+defaults:
+  - base
+name: source_only

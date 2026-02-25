@@ -1,0 +1,23 @@
+# configs/model/resnet1d.yaml
+
+name: resnet1d
+_target_: src.models.resnet1d.ResNet1d
+
+# --- Architecture ---
+# resnet18, resnet34, resnet50, resnet101
+depth: resnet18      
+in_channels: 12      
+
+# --- Stem Configuration (New) ---
+# 7,15
+stem_kernel: 7       
+
+# 2,1
+stem_stride: 2       
+stem_pool: true      
+
+# --- Regularization ---
+drop_rate: 0.1       
+
+# --- Output ---
+num_classes: ${task.num_classes}

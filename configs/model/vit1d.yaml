@@ -1,0 +1,32 @@
+# configs/model/vit1d.yaml
+
+name: vit1d
+_target_: src.models.vit1d.ViT1d
+
+# --- Input Shapes ---
+signal_length: 5000  
+in_channels: 12      
+
+# --- Patch Embedding ---
+patch_size: 50       
+embed_dim: 128       
+
+# --- Transformer Structure ---
+depth: 6             
+num_heads: 8         
+mlp_ratio: 4.0       
+
+# --- Pooling Strategy (New) ---
+# 'cls' (Class Token)  'mean' (Global Average Pooling)
+pool: "cls"          
+
+# --- Regularization ---
+# Dropout (Positional Embedding, Linear projection)
+drop_rate: 0.1       
+# Attention Map Dropout
+attn_drop: 0.1       
+# Stochastic Depth Rate
+drop_path_rate: 0.1  
+
+# --- Output ---
+num_classes: ${task.num_classes}

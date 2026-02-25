@@ -1,0 +1,21 @@
+# configs/config.yaml
+defaults:
+  - _self_
+  - dataset: csn              
+  - model: resnet1d
+  - training: default
+  - task: cls_6class
+  - method: source_only
+  - test: null
+
+
+data_dir: "/home/jiangwenhan/Dataset"  
+
+work_dir: /home/jiangwenhan/outputs/ecgtta_outputs/${task.mode}/${task.name}/${dataset.name}_${model.name}/${now:%Y-%m-%d_%H-%M-%S}
+
+hydra:
+  run:
+    dir: ${work_dir}
+  sweep:
+    dir: outputs/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${task.name}/${dataset.name}/${hydra.job.num}

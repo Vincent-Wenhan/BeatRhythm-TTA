@@ -1,0 +1,119 @@
+# Default training configuration for a machine learning model
+# @package _global_
+
+epochs: 100
+batch_size: 128
+eval_batch_size: 512
+num_workers: 8
+use_weighted_sampler: false
+distributed: false
+gpu: 0  # GPU device ID (used by ExperimentManager)
+gpu_ids: [0]  # GPU IDs for distributed training
+
+model_save_start: 0
+model_save_freq: 5
+
+# loss type: ce | bce
+loss: bce
+
+# optimizer selection
+optimizer: adam   # adam / adamw
+
+# Basic LR/WD used by ExperimentManager
+lr: 1.0e-3
+weight_decay: 5.0e-4
+min_lr: 1.0e-6
+
+# ECG transforms fed into builder.get_dataset
+data:
+  transforms:
+    normalize: true
+    normalize_last: true
+
+    random_shift: true
+    p_shift: 0.3
+    shift_ratio: 0.02
+    shift_mode: zero
+
+    random_stretch: false
+    p_stretch: 0.3
+    stretch_min: 0.95
+    stretch_max: 1.05
+
+    random_baseline: true
+    p_baseline: 0.3
+    baseline_amp: 0.10
+    baseline_fmin: 0.05
+    baseline_fmax: 0.4
+    baseline_nsines: 2
+
+    random_gain: false
+    p_gain: 0.5
+    gain_min: 0.9
+    gain_max: 1.1
+
+    random_noise: true
+    p_noise: 0.5
+    noise_std: 0.01
+
+    random_mask: false 
+    p_mask: 0.2
+    mask_ratio: 0.08
+
+    random_chdrop: false
+
+optimizers:
+  sgd:
+    lr: 1e-4
+    weight_decay: 0.0001
+    momentum: 0.9
+    nesterov: false
+    dampening: 0.0
+    foreach: null
+    maximize: false
+
+  adam:
+    lr: 1.0e-3
+    weight_decay: 5e-4
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    amsgrad: false
+    foreach: null
+    maximize: false
+    capturable: false
+    differentiable: false
+
+  adamw:
+    lr: 1.0e-5
+    weight_decay: 0.05        
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    amsgrad: false
+    foreach: null
+    maximize: false
+    capturable: false
+    differentiable: false
+    fused: null              
+
+# remove weight decay for bias/Norm
+param_groups:
+  no_decay_keys: ["bias", "bn", "norm", "LayerNorm"]
+  treat_1d_as_no_decay: true
+
+scheduler:
+  name: none   # none | step | multistep | cosine | lr
+  args:
+    # milestones: [100, 150]  
+    # gamma: 0.1
+    # step_size: 30       
+    T_max: 50         
+    eta_min: 1.0e-7
+    # reduce_on_plateau:
+      # factor: 0.1
+      # patience: 2
+      # min_lr: 1.0e-7
+
+early_stopping:
+  enabled: true
+  patience: 10
+  min_delta: 0.0

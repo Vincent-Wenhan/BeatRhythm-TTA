@@ -1,0 +1,20 @@
+# configs/test/base.yaml
+# @package _global_
+
+task:
+  mode: test
+  checkpoint: null          # default: auto-match from source_models in test/*.yaml
+  class_names: null         # optional: set real label names for 24class
+
+evaluation:
+  batch_size: 256
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+
+dataset:
+  test_csv: all.csv
+
+hydra:
+  run:
+    dir: /home/jiangwenhan/outputs/ecgtta_outputs/${task.mode}/${task.name}/${method.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}

@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - base
+  - override /model: resnet1d
+
+name_source: "georgia"
+
+source_models:
+  cls_6class: "/home/jiangwenhan/outputs/ecgtta_outputs/train/cls_6class/g12ec_resnet1d/2026-01-19_08-19-22/checkpoints/best_model.pth"
+  cls_24class: "/home/jiangwenhan/ECG-TTA/ECG-TTA-main/outputs/train/cls_24class/g12ec_resnet1d/2025-12-30_09-08-56/checkpoints/best_model.pth"
+  cls_binary: "/home/jiangwenhan/ECG-TTA/ECG-TTA-main/outputs/train/binary/g12ec_vit1d/2025-12-23_08-42-33/checkpoints/best_model.pth"
+
+work_dir: outputs/${task.mode}/${task.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}

@@ -1,0 +1,8 @@
+# Base method configuration for ECG-TTA project.
+# This provides default placeholders for test-time adaptation (TTA) / training methods.
+name: base
+
+update_unit: dataset  # "sample" or "dataset"
+episodic: false
+reset_scope: batch  
+online_k: 5

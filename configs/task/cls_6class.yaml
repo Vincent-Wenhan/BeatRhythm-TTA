@@ -1,0 +1,33 @@
+# @package _global_
+task:
+  name: "cls_6class"
+  data_folder: "processed_data/6class" 
+  deterministic: "practical"
+  checkpoint: null
+  mode: train
+  type: multilabel
+  is_multilabel: true
+  threshold: 0.5
+
+dataset:
+  label_col: "y"
+  binary:
+    enabled: false
+
+model:
+  num_classes: 6
+  multi_label: true
+  in_channels: 12
+
+training:
+  loss: "bce"
+  use_weighted_sampler: false
+
+evaluation:
+  batch_size: 512
+  num_workers: 8
+  strategy: "ecg_cls"
+  main_metric: "f1_macro"
+  ecg:
+    multilabel: true
+    return_per_class: true
