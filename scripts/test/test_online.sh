@@ -3,7 +3,7 @@ set -euo pipefail
 
 GPU=${GPU:-5}
 TASK=${TASK:-cls_6class}
-METHOD=${METHOD:-pseudolabel_sqi}
+METHOD=${METHOD:-beatrhythmtta}
 
 SRC=${SRC:-ptbxl}
 
