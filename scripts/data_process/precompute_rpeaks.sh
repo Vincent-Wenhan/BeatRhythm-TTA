@@ -4,7 +4,7 @@ set -euo pipefail
 PYTHON=${PYTHON:-python}
 SCRIPT="scripts/data_process/precompute_rpeaks.py"
 
-BASE_IN="/home/jiangwenhan/Dataset/project/ecgtta/ecg_processed"
+BASE_IN="/home/Dataset/project/ecgtta/ecg_processed"
 
 WORKERS=${WORKERS:-8}
 CHUNKSIZE=${CHUNKSIZE:-16}

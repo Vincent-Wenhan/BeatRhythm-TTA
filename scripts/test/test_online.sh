@@ -20,7 +20,7 @@ DOMAINS=(ptbxl csn georgia cpsc)
 TARGETS=()   # empty => run all targets != SRC
 
 TS="$(date +%Y%m%d_%H%M%S)"
-OUT_ROOT="/home/jiangwenhan/outputs/ecgtta_outputs/test/${TASK}/online"
+OUT_ROOT="/home/outputs/ecgtta_outputs/test/${TASK}/online"
 RUN_TAG="method-${METHOD}__k-${ONLINE_K}__epi-${EPISODIC}__bs-${BS}"
 # build targets
 if [ ${#TARGETS[@]} -eq 0 ]; then

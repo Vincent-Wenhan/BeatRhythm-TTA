@@ -332,12 +332,12 @@ if __name__ == "__main__":
     main()
 
 
-# python /home/jiangwenhan/project/ECG-TTA-main/scripts/data_process/6_class.py \
-#   --mapping /home/jiangwenhan/Dataset/ecg_raw/cinc2020/dx_mapping_scored.csv \
-#   --ptbxl /home/jiangwenhan/Dataset/ecg_raw/cinc2020/training/ptb-xl \
-#   --cpsc2018 /home/jiangwenhan/Dataset/ecg_raw/cinc2020/training/cpsc_2018 \
-#   --georgia /home/jiangwenhan/Dataset/ecg_raw/cinc2020/training/georgia \
-#   --out_dir /home/jiangwenhan/Dataset/project/ecgtta/ecg_processed/6_class \
+# python /home/project/ECG-TTA-main/scripts/data_process/6_class.py \
+#   --mapping /home/Dataset/ecg_raw/cinc2020/dx_mapping_scored.csv \
+#   --ptbxl /home/Dataset/ecg_raw/cinc2020/training/ptb-xl \
+#   --cpsc2018 /home/Dataset/ecg_raw/cinc2020/training/cpsc_2018 \
+#   --georgia /home/Dataset/ecg_raw/cinc2020/training/georgia \
+#   --out_dir /home/Dataset/project/ecgtta/ecg_processed/6_class \
 #   --train_ratio 0.8 \
 #   --stats \
 #   --debug

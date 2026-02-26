@@ -1,12 +1,12 @@
 # @package _global_
 dataset:
   name: "g12ec" 
-  root: "/home/jiangwenhan/Dataset/ecg_raw/cinc2020/training/georgia"
-  csv_dir: "/home/jiangwenhan/Dataset/project/ecgtta/ecg_processed/6_class/Georgia"
+  root: "/home/Dataset/ecg_raw/cinc2020/training/georgia"
+  csv_dir: "/home/Dataset/project/ecgtta/ecg_processed/6_class/Georgia"
   train_csv: "train.csv"
   val_csv: "val.csv"
   test_csv: "all.csv"
   file_col: "record"
-  rpeaks_path: "/home/jiangwenhan/Dataset/project/ecgtta/ecg_processed/6_class/Georgia/rpeaks_Georgia.npz"
+  rpeaks_path: "/home/Dataset/project/ecgtta/ecg_processed/6_class/Georgia/rpeaks_Georgia.npz"
   target_length: 5000
   resample_rate: 500

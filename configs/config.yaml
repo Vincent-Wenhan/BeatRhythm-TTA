@@ -9,9 +9,9 @@ defaults:
   - test: null
 
 
-data_dir: "/home/jiangwenhan/Dataset"  
+data_dir: "/home/Dataset"  
 
-work_dir: /home/jiangwenhan/outputs/ecgtta_outputs/${task.mode}/${task.name}/${dataset.name}_${model.name}/${now:%Y-%m-%d_%H-%M-%S}
+work_dir: /home/outputs/ecgtta_outputs/${task.mode}/${task.name}/${dataset.name}_${model.name}/${now:%Y-%m-%d_%H-%M-%S}
 
 hydra:
   run:

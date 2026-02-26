@@ -6,6 +6,6 @@ defaults:
 name_source: "ptbxl"
 
 source_models:
-  cls_6class: "/home/jiangwenhan/outputs/ecgtta_outputs/train/cls_6class/ptbxl_resnet1d/2026-02-09_15-02-15/checkpoints/best_model.pth"
+  cls_6class: "/home/outputs/ecgtta_outputs/train/cls_6class/ptbxl_resnet1d/2026-02-09_15-02-15/checkpoints/best_model.pth"
 
-work_dir: /home/jiangwenhan/outputs/ecgtta_outputs/${task.mode}/${task.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}
+work_dir: /home/outputs/ecgtta_outputs/${task.mode}/${task.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}
