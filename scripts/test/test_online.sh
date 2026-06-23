@@ -16,11 +16,11 @@ RESET_SCOPE=${RESET_SCOPE:-sample}   # keep semantic clear
 BS=${BS:-1}
 
 # domains
-DOMAINS=(ptbxl csn georgia cpsc)
+DOMAINS=(ptbxl georgia cpsc)
 TARGETS=()   # empty => run all targets != SRC
 
 TS="$(date +%Y%m%d_%H%M%S)"
-OUT_ROOT="/home/outputs/ecgtta_outputs/test/${TASK}/online"
+OUT_ROOT=${OUT_ROOT:-${ECGTTA_OUTPUT_DIR:-outputs/ecgtta_outputs}/test/${TASK}/online}
 RUN_TAG="method-${METHOD}__k-${ONLINE_K}__epi-${EPISODIC}__bs-${BS}"
 # build targets
 if [ ${#TARGETS[@]} -eq 0 ]; then

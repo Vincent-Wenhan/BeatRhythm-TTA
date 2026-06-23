@@ -17,4 +17,4 @@ dataset:
 
 hydra:
   run:
-    dir: /home/outputs/ecgtta_outputs/${task.mode}/${task.name}/${method.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}
+    dir: ${output_dir}/${task.mode}/${task.name}/${method.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}

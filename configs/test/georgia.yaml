@@ -6,6 +6,6 @@ defaults:
 name_source: "georgia"
 
 source_models:
-  cls_6class: "/home/outputs/ecgtta_outputs/train/cls_6class/g12ec_resnet1d/2026-01-19_08-19-22/checkpoints/best_model.pth"
+  cls_6class: ${oc.env:ECGTTA_SOURCE_MODEL_GEORGIA,/path/to/checkpoints/georgia_best_model.pth}
   
-work_dir: outputs/${task.mode}/${task.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}
+work_dir: ${output_dir}/${task.mode}/${task.name}/${name_source}_to_${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}

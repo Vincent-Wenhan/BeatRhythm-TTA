@@ -37,6 +37,15 @@ Paths are configured in:
 - `configs/dataset/cpsc.yaml`
 - `configs/dataset/georgia.yaml`
 
+Set these environment variables or override the Hydra fields directly:
+
+```bash
+export ECGTTA_DATA_DIR=/path/to/Dataset
+export ECGTTA_PROCESSED_DIR=/path/to/ecg_processed
+export ECGTTA_OUTPUT_DIR=outputs/ecgtta_outputs
+export ECGTTA_SOURCE_MODEL_PTBXL=/path/to/checkpoints/ptbxl_best_model.pth
+```
+
 ### Input shape and resampling
 The dataset loader produces signals of shape **(C, T)** per record, collated to **(B, C, T)**.
 
@@ -153,6 +162,22 @@ Key online knobs (see `scripts/test/test_online.sh`):
 - `method.episodic`: `true` = reset per sample, `false` = continual
 - `evaluation.batch_size`: online typically uses `1`
 
+Continual online protocol:
+
+```bash
+GPU=0 SRC=ptbxl METHOD=beatrhythmtta ONLINE_K=5 EPISODIC=false \
+  bash scripts/test/test_online.sh
+```
+
+Independent online protocol:
+
+```bash
+GPU=0 SRC=ptbxl METHOD=beatrhythmtta ONLINE_K=5 EPISODIC=true RESET_SCOPE=sample \
+  bash scripts/test/test_online.sh
+```
+
+By default, the online script evaluates `ptbxl` source against `georgia` and `cpsc` targets.
+
 ---
 
 ## Methods
@@ -175,7 +200,7 @@ Important hyperparameters (from `configs/method/beatrhythmtta.yaml`):
 - `tau_q`: sample SQI threshold (pseudo-label gating)
 - `hard_sqi_gate`: if `true`, blocks pseudo-label updates when SQI < tau_q
 - `pos_th`, `neg_th`: confidence thresholds for multi-label pseudo labels
-  - Note: in the provided config, `pos_th=0.7`, `neg_th=0.3` effectively disables confidence filtering.
+  - Note: in the provided config, `pos_th=0.7` and `neg_th=0.3` correspond to the confidence threshold `tau_c=0.2` used in the paper, i.e., pseudo-labels are used when predictions are sufficiently far from 0.5.
 
 ---
 

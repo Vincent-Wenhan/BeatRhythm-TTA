@@ -1,17 +1,18 @@
 # configs/config.yaml
 defaults:
   - _self_
-  - dataset: csn              
+  - dataset: ptbxl
   - model: resnet1d
   - training: default
   - task: cls_6class
   - method: source_only
   - test: null
 
+data_dir: ${oc.env:ECGTTA_DATA_DIR,/path/to/Dataset}
+processed_data_dir: ${oc.env:ECGTTA_PROCESSED_DIR,/path/to/ecg_processed}
+output_dir: ${oc.env:ECGTTA_OUTPUT_DIR,outputs/ecgtta_outputs}
 
-data_dir: "/home/Dataset"  
-
-work_dir: /home/outputs/ecgtta_outputs/${task.mode}/${task.name}/${dataset.name}_${model.name}/${now:%Y-%m-%d_%H-%M-%S}
+work_dir: ${output_dir}/${task.mode}/${task.name}/${dataset.name}_${model.name}/${now:%Y-%m-%d_%H-%M-%S}
 
 hydra:
   run:
