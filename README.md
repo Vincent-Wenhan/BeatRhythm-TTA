@@ -7,7 +7,7 @@ Motivated by ECG’s **artifact-prone recordings** and **hierarchical beat–rhy
 
 2) **Beat–rhythm consistency regularization:** a physiologically grounded constraint that preserves semantics at two temporal scales by enforcing **rhythm-level (global)** and **beat-level** agreement between time-aligned views during adaptation.
 
-This repository provides a PyTorch implementation of the method and baselines, and supports **offline** and **online** TTA evaluation protocols.  
+This repository provides a PyTorch implementation of BeatRhythm-TTA, source-only evaluation, and the offline/online TTA evaluation pipeline.
 
 
 ---
@@ -36,6 +36,8 @@ Paths are configured in:
 - `configs/dataset/ptbxl.yaml`
 - `configs/dataset/cpsc.yaml`
 - `configs/dataset/georgia.yaml`
+
+Due to dataset licenses and storage size, ECG waveforms are not redistributed in this repository. Please download PTB-XL, CPSC2018, and Georgia from the PhysioNet/CinC 2020 resources and set the paths via environment variables or dataset configs.
 
 Set these environment variables or override the Hydra fields directly:
 
@@ -172,7 +174,7 @@ GPU=0 SRC=ptbxl METHOD=beatrhythmtta ONLINE_K=5 EPISODIC=false \
 Independent online protocol:
 
 ```bash
-GPU=0 SRC=ptbxl METHOD=beatrhythmtta ONLINE_K=5 EPISODIC=true RESET_SCOPE=sample \
+GPU=0 SRC=ptbxl METHOD=beatrhythmtta ONLINE_K=10 EPISODIC=true RESET_SCOPE=sample \
   bash scripts/test/test_online.sh
 ```
 

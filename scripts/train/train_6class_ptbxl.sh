@@ -1,10 +1,10 @@
 #!/bin/bash
 
-GPU_ID=5
+GPU_ID=${GPU_ID:-0}
 MODEL="resnet1d"
 DATASET="ptbxl"
 TASK="cls_6class"
-BATCH_SIZE=512
+BATCH_SIZE=${BATCH_SIZE:-512}
 
 echo ">>> Start Training: $DATASET - $TASK ($MODEL)"
 

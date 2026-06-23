@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-GPU=6
+GPU=${GPU:-0}
 TASK=cls_6class
 METHOD=beatrhythmtta
 SRC=ptbxl
